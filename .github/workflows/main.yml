@@ -1,2 +1,10 @@
-name: setup-homeassistant
-uses: ludeeus/setup-homeassistant@21.11.0
+jobs:
+  live-ha:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: ha
+        uses: ludeeus/setup-homeassistant@main
+        with:
+          tag: stable
+          config-dir: "./config"
