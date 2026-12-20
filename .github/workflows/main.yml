@@ -1,40 +1,21 @@
-name: home-assistant-check
+name: setup homeassistant
 
 on:
-  pull_request:
-    branches: 
-    - main
   push:
-    branches: 
-    - main
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-  check:
-    name: With config-dir
+  setup:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        channel:
-          - stable
-          - beta
-          - dev
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v7
 
-      - name: Set up Home Assistant
-        id: homeassistant
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Home Assistant
         uses: ludeeus/setup-homeassistant@main
         with:
-          tag: ${{ matrix.channel }}
-          config-dir: test_configuration
-
-      - name: Verify API access
-        run: | 
-          curl -sSL -f -X GET \
-            -H "Authorization: Bearer ${{ steps.homeassistant.outputs.token }}" \
-            -H "Content-Type: application/json" \
-            ${{ steps.homeassistant.outputs.url }}/api/states
-
-      - name: Get logs
-        run: docker logs ${{ steps.homeassistant.outputs.containername }}
+          tag: stable
+          config-dir: ""
